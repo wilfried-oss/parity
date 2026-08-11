@@ -6,9 +6,6 @@ on:
       - main
       - packaging
 
-env:
-  IMAGE_NAME: wilfrieddavo/parity
-
 jobs:
   docker:
     runs-on: ubuntu-latest
@@ -34,4 +31,4 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ env.IMAGE_NAME }}:${{ github.sha }}
+            wilfrieddavo/parity:${{ github.sha }}
