@@ -4,11 +4,12 @@ on:
   push:
     branches:
       - main
-      - packaging
 
 jobs:
   docker:
     runs-on: ubuntu-latest
+    env:
+      IMAGE_NAME: wilfrieddavo/parity
 
     permissions:
       contents: read
@@ -25,10 +26,13 @@ jobs:
           username: ${{ secrets.DOCKER_REGISTRY_USERNAME }}
           password: ${{ secrets.DOCKER_REGISTRY_TOKEN }}
 
+      - name: Get short SHA
+        run: echo "SHORT_SHA=${GITHUB_SHA::8}" >> "$GITHUB_ENV"
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
           tags: |
-            wilfrieddavo/parity:${{ github.sha }}
+            ${{ env.IMAGE_NAME }}:${{ env.SHORT_SHA }}
