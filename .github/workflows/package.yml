@@ -7,7 +7,7 @@ on:
       - packaging
 
 env:
-  IMAGE_NAME: parity
+  IMAGE_NAME: wilfrieddavo/parity
 
 jobs:
   docker:
